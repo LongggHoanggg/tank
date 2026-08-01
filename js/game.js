@@ -134,7 +134,7 @@ function update() {
                 b.active = false;
                 player.health -= 10;
                 if (player.health <= 0) {
-                    alert("Thua mất rồi! Thử lại nhé.");
+                    alert("Ui tiếc ghê. Lại đi Linh");
                     initGame();
                 }
             }
@@ -158,7 +158,7 @@ function update() {
     document.getElementById("botCount").innerText = bots.length;
 
     if (bots.length === 0) {
-        alert("Chúc mừng bạn đã tiêu diệt hết Bot!");
+        alert("Win rồi! Chúc mừng Linh nhaa");
         initGame();
     }
 }
