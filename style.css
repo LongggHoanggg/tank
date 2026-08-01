@@ -1,0 +1,195 @@
+/* Thiết lập chung để chống tràn màn hình và khóa cuộn trang trên điện thoại */
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #111;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+#gameCanvas {
+    display: block;
+    background-color: #222;
+}
+
+/* Lớp giao diện điều khiển phủ lên trên Canvas */
+.ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Cho phép chạm xuyên qua lớp UI vào canvas nếu cần */
+}
+
+/* Joystick di chuyển bên trái (Tàng hình) */
+#leftJoystick {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03); 
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    pointer-events: auto;
+    touch-action: none;
+}
+
+#leftStickThumb {
+    position: absolute;
+    top: 35px;
+    left: 35px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+}
+
+/* Joystick điều khiển hướng ngắm bên phải */
+#rightControlArea {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    pointer-events: auto;
+    touch-action: none;
+}
+
+#rightStickThumb {
+    position: absolute;
+    top: 35px;
+    left: 35px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(0, 150, 255, 0.4); /* Màu xanh dương cho cần ngắm */
+    pointer-events: none;
+}
+
+/* Nút Bắn đặt gần cụm ngắm bên phải */
+/* #fireButton {
+    position: absolute;
+    bottom: 50px;
+    right: 180px;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: rgba(255, 50, 50, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    touch-action: none;
+} */
+
+/* Thanh thông tin HUD (Máu và số lượng bot) */
+#hud {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+    pointer-events: none;
+    z-index: 10;
+}
+
+
+/* Giao diện cho Mini-map ở góc trên bên trái */
+#miniMap {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 150px;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00ffcc;
+    border-radius: 8px;
+    z-index: 10; /* Nằm trên lớp game chính */
+    pointer-events: none; /* Không cản trở các sự kiện chạm/click chuột */
+}
+
+
+
+/* Giao diện thanh máu tổng trên góc màn hình */
+.health-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    color: white;
+}
+
+#playerHpBar {
+    width: 150px;
+    height: 16px;
+    background: #333;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#playerHpFill {
+    width: 100%;
+    height: 100%;
+    background: #00ffcc; /* Màu xanh ngọc đại diện cho máu đầy */
+    transition: width 0.2s ease-in-out;
+}
+
+
+.ui-container {
+    position: absolute;
+    top: 15px;
+    left: 200px; 
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+}
+
+
+/* Mặc định ẩn cảnh báo */
+#rotate-warning {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+}
+
+/* Khi màn hình dọc (chiều cao lớn hơn chiều rộng) thì hiện bảng cảnh báo */
+@media screen and (orientation: portrait) {
+    #rotate-warning {
+        display: flex;
+    }
+}

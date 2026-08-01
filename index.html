@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tank 2D Web Game</title>
+    <!-- Liên kết file CSS riêng -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cảnh báo xoay ngang màn hình cho điện thoại -->
+    <div id="rotate-warning">📱 Vui lòng xoay ngang điện thoại để trải nghiệm game tốt nhất nhé!</div>
+
+    <!-- Thông tin trạng thái trò chơi (HUD) -->
+    <div class="ui-container">
+        <!-- Thanh máu UI -->
+        <div class="health-bar-container">
+            <span>Máu: </span>
+            <div id="playerHpBar">
+                <div id="playerHpFill"></div>
+            </div>
+        </div>
+        <div>Bot còn lại: <span id="botCount">15</span></div>
+    </div>
+
+    <!-- Màn hình hiển thị game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Các nút điều khiển ảo trên màn hình điện thoại -->
+    <div class="ui-layer">
+        <!-- Joystick trái: Di chuyển thân xe -->
+        <div id="leftJoystick">
+            <div id="leftStickThumb"></div>
+        </div>
+
+        <!-- Joystick phải: Hướng ngắm nòng súng -->
+        <div id="rightControlArea">
+            <div id="rightStickThumb"></div>
+        </div>
+    </div>
+
+    <!-- Khung Mini-map ở góc trên bên trái -->
+    <canvas id="miniMap" width="150" height="150"></canvas>
+
+    <!-- Liên kết các file JavaScript theo cấu trúc thư mục js/ -->
+    <script src="js/input.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/tank.js"></script>
+    <script src="js/bot.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
